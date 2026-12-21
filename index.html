@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사진 EXIF·GPS 위치 정보 삭제 — 무료 EXIF 제거기 (100% 브라우저 처리)</title>
+<meta name="description" content="사진에 숨은 EXIF·GPS 위치 정보를 확인하고 무손실로 삭제하는 무료 도구. JPEG·PNG·WebP를 한 장씩 처리하고, 저장 전 출력 파일을 다시 파싱해 남은 EXIF·메타데이터가 0건일 때만 완전 삭제 확인을 표시합니다. 파일은 서버로 전송되지 않고 브라우저 안에서만 처리합니다. 회원가입 없음.">
+<meta name="keywords" content="EXIF 삭제, 사진 위치 정보 삭제, GPS 정보 제거, EXIF 확인, 사진 메타데이터 삭제, 사진 개인정보, JPEG EXIF, PNG eXIf, WebP EXIF, 무료 EXIF 제거기, 사진 촬영 정보 삭제, 스크린샷 EXIF">
+<meta name="author" content="디지털 꿀팁 연구소 (Digital Tips Lab)">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://k5w97d6dgb-dot.github.io/exif-cleaner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사진 EXIF·GPS 위치 정보 삭제기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사진 EXIF·GPS 위치 정보 삭제 — 무료 EXIF 제거기">
+<meta property="og:description" content="사진 속 EXIF·GPS 위치 정보를 확인하고 무손실로 삭제합니다. 저장 전 출력 파일을 다시 파싱해 남은 메타데이터 0건을 확인. 100% 브라우저 처리.">
+<meta property="og:url" content="https://k5w97d6dgb-dot.github.io/exif-cleaner/">
+<meta property="og:image" content="https://k5w97d6dgb-dot.github.io/exif-cleaner/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="사진 EXIF·GPS 위치 정보 삭제 — 무료 EXIF 제거기 미리보기">
+<meta name="twitter:image:alt" content="사진 EXIF·GPS 위치 정보 삭제 — 무료 EXIF 제거기 미리보기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사진 EXIF·GPS 위치 정보 삭제 — 무료 EXIF 제거기">
+<meta name="twitter:description" content="사진 속 EXIF·GPS 위치 정보를 확인하고 무손실로 삭제. 저장 전 재검사로 남은 메타데이터 0건을 확인합니다. 100% 브라우저 처리.">
+<meta name="twitter:image" content="https://k5w97d6dgb-dot.github.io/exif-cleaner/og-image.png">
+<meta name="theme-color" content="#0e7490" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08131a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e7490'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3EEXIF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "사진 EXIF·GPS 위치 정보 삭제기",
+  "url": "https://k5w97d6dgb-dot.github.io/exif-cleaner/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "inLanguage": "ko",
+  "description": "사진에 숨은 EXIF·GPS 위치 정보를 확인하고 메타데이터 청크만 무손실로 제거한 뒤, 저장 전 출력 파일을 다시 파싱해 남은 EXIF·메타데이터 0건을 확인하는 무료 웹 도구. JPEG·PNG·WebP를 한 장씩 브라우저 안에서만 처리한다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "JPEG·PNG·WebP 이미지 한 장씩 지원",
+    "EXIF(제조사·모델·촬영일시·방향·노출·조리개·ISO·GPS 위도/경도/고도) 확인",
+    "JPEG APP1 XMP·APP13 IPTC·COM 주석, PNG tEXt·iTXt·zTXt·tIME, WebP XMP 확인",
+    "픽셀 재인코딩 없는 무손실 바이너리 메타데이터 제거",
+    "저장 전 출력 바이트 자동 재검사 — 남은 EXIF·메타데이터 0건일 때만 완전 삭제 확인 표시",
+    "JPEG Orientation 2~8 사진은 회전 보정 후 저장을 선택적으로 지원",
+    "100% 브라우저 로컬 처리, 서버 전송·쿠키·localStorage 없음"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이 도구에 사진을 올리면 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 사진은 브라우저 안에서만 읽고 처리합니다. 파일을 받는 서버가 없고, 외부 스크립트·분석 도구·쿠키도 넣지 않았습니다. 페이지를 연 뒤에는 인터넷 연결을 끊어도 그대로 동작합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 형식의 사진을 지원하고, 무엇을 지우나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JPEG·PNG·WebP 이미지를 한 장씩 지원합니다. JPEG는 APP1 EXIF(촬영 기기·날짜·GPS 위치·노출 정보), APP1 XMP, APP13 IPTC, COM 주석을, PNG는 eXIf·tEXt·iTXt·zTXt·tIME 청크를, WebP는 EXIF·XMP 청크를 제거합니다. 화질을 위해 픽셀을 다시 압축하지 않고 메타데이터 청크만 바이너리에서 정확히 걷어냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "완전 삭제 확인은 무엇을 확인한 결과인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정리된 파일을 저장하기 전에 출력 바이트를 곧바로 다시 파싱합니다. 남은 EXIF 필드 수와 남은 EXIF·메타데이터 청크 수가 모두 0건일 때만 완전 삭제 확인 배지를 표시합니다. 이 확인은 이 도구가 읽는 항목(EXIF·XMP·IPTC·COM·PNG 텍스트/tIME·WebP EXIF/XMP) 기준이며, 파서가 다루지 않는 앱 고유 데이터는 검사하지 않습니다. 1건이라도 남으면 배지를 띄우지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "화질이 떨어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본 삭제는 메타데이터 청크만 떼어 내고 원본 이미지 데이터(픽셀)는 1바이트도 바꾸지 않으므로 화질 손실이 없습니다. 다만 회전 정보(Orientation)가 든 사진에서 방향 보정 후 저장을 직접 체크하면 캔버스로 다시 그려 저장하므로 이때만 재인코딩되어 약간의 화질 변화가 있을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스크린샷에도 위치 정보가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스크린샷 이미지에는 원래 EXIF나 위치 정보가 거의 들어 있지 않습니다. 이 도구에서 삭제할 메타데이터를 찾지 못했습니다로 나오는 경우가 대부분이고, 이는 정상입니다. 카메라로 찍은 사진이나 메신저로 받은 원본 사진에는 GPS·촬영 정보가 들어 있을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "GPS 위치를 지우면 사진이 눕거나 뒤집혀 보이나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EXIF의 방향(Orientation) 값이 1이 아니면 일부 뷰어에서 사진이 회전되거나 뒤집혀 보일 수 있습니다. 이때 회전 보정 후 저장을 체크하면 방향을 픽셀에 반영해 어느 뷰어에서나 똑바로 보이는 파일로 저장합니다. 체크하지 않으면 원본 화질 그대로 메타데이터만 지웁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "여러 장을 한 번에 지울 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "첫 버전은 한 장씩 처리합니다. 여러 장 일괄 삭제와 ZIP 묶음 저장은 다음 업데이트에서 지원할 예정입니다. 지금은 사진 한 장씩 올려 정리해 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "회원가입이나 설치, 결제가 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 무료이고 회원가입·설치·워터마크·횟수 제한이 없습니다. 처리한 사진은 어디에도 저장·전송되지 않으며 새로고침하면 사라집니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#cleaner">EXIF 삭제 도구로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://k5w97d6dgb-dot.github.io/" aria-label="전체 도구 허브 — 디지털 꿀팁 연구소">
+      <span class="brand-mark" aria-hidden="true">EXIF</span>
+      <span class="brand-text">EXIF 제거기</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="#cleaner">EXIF 삭제</a>
+      <a href="#howto">사용법</a>
+      <a href="#faq">FAQ</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="라이트·다크 테마 전환" title="테마 전환">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="trust-badge" role="note">
+        <span class="dot" aria-hidden="true"></span>
+        100% 브라우저 로컬 처리 · 사진이 서버로 전송되지 않음
+      </span>
+      <h1>사진 속 EXIF·GPS 위치 정보,<br>확인하고 안전하게 지우기</h1>
+      <p class="lead">사진 파일에 숨어 있는 촬영 기기·촬영 시각·위치 좌표를 먼저 보여 주고, 픽셀은 건드리지 않은 채 메타데이터만 걷어냅니다.<br class="pc-only">
+        저장 전에 결과 파일을 <strong>다시 파싱해 남은 정보가 0건일 때만</strong> 완전 삭제 확인을 표시합니다.</p>
+      <ul class="hero-points">
+        <li>JPEG · PNG · WebP</li>
+        <li>GPS 위도·경도 확인</li>
+        <li>무손실 바이너리 삭제</li>
+        <li>저장 전 자동 재검사</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cleaner" class="tools" aria-label="사진 EXIF·메타데이터 확인 및 삭제">
+    <div class="wrap">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>사진 선택 · 메타데이터 확인 · 삭제</h2>
+          <p>사진을 선택하면 숨어 있는 촬영 정보와 위치 좌표를 먼저 보여 줍니다. <strong>메타데이터 완전 삭제</strong>를 누르면 픽셀은 그대로 두고 정보만 걷어낸 뒤, 저장 전에 결과 파일을 다시 파싱해 확인합니다.</p>
+        </div>
+
+        <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="사진 파일 선택 또는 끌어다 놓기">
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="visually-hidden">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <p class="drop-title">사진을 여기로 끌어다 놓거나 <span class="drop-link">파일 선택</span></p>
+          <p class="drop-sub">JPEG · PNG · WebP · 한 장씩 · 파일은 어디에도 전송되지 않습니다</p>
+        </div>
+        <p class="field-hint" id="statusMsg" role="status" aria-live="polite">아직 선택한 사진이 없습니다.</p>
+
+        <div class="notice-box" role="note">
+          <b>스크린샷 이미지에는 원래 EXIF나 위치 정보가 거의 들어 있지 않습니다.</b> 스크린샷에서 &ldquo;삭제할 메타데이터를 찾지 못했습니다&rdquo;가 나오는 것은 정상입니다. 카메라로 찍은 사진이나 메신저로 받은 원본 사진에는 GPS와 촬영 정보가 들어 있을 수 있습니다.
+        </div>
+
+        <div class="file-summary" id="fileSummary" hidden>
+          <img id="previewImg" class="preview-img" alt="선택한 사진 미리보기">
+          <div class="file-info">
+            <p class="file-name" id="fileName">—</p>
+            <p class="file-meta" id="fileMeta">—</p>
+            <div class="chip-row" id="summaryChips"></div>
+          </div>
+        </div>
+
+        <section class="parse-result" id="parseSection" hidden aria-live="polite">
+          <div class="result-head">
+            <h3>① 발견된 메타데이터</h3>
+            <span class="result-note" id="parseNote"></span>
+          </div>
+
+          <div class="orient-notice" id="orientationNotice" hidden>
+            <p id="orientationText"></p>
+            <label class="switch-row" for="orientFix">
+              <input type="checkbox" id="orientFix">
+              <span class="switch-text"><b>회전 보정 후 저장 (선택 · 재인코딩)</b><small>방향 정보를 픽셀에 반영해 어느 뷰어에서나 똑바로 보이게 저장합니다. 캔버스로 다시 그리므로 이때만 화질이 약간 달라질 수 있습니다. 체크하지 않으면 원본 화질 그대로 메타데이터만 지웁니다.</small></span>
+            </label>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-card" id="cameraCard">
+              <h4>📷 카메라 · 촬영 정보</h4>
+              <table class="meta-table"><tbody id="cameraRows"></tbody></table>
+              <p class="empty-line" id="cameraEmpty" hidden>EXIF 촬영 정보가 없습니다.</p>
+            </div>
+            <div class="meta-card gps-card" id="gpsCard">
+              <h4>📍 GPS 위치 정보</h4>
+              <div id="gpsBody"></div>
+            </div>
+          </div>
+
+          <div class="meta-card" id="otherCard">
+            <h4>📝 기타 메타데이터 (XMP · IPTC · 주석 · PNG 텍스트 · tIME)</h4>
+            <div id="otherBody"></div>
+          </div>
+        </section>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="cleanBtn" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg>
+            메타데이터 완전 삭제
+          </button>
+          <button type="button" class="btn btn-secondary" id="resetBtn" hidden>다른 사진 선택</button>
+        </div>
+
+        <section class="output-section" id="outputSection" hidden aria-live="polite">
+          <div class="result-head">
+            <h3>② 정리 결과</h3>
+            <span class="result-note" id="sizeCompare"></span>
+          </div>
+          <ul class="removed-list" id="removedList"></ul>
+          <div class="recheck-box" id="recheckBox">
+            <div class="recheck-head">
+              <h4>출력 파일 자동 재검사</h4>
+              <span class="recheck-badge" id="recheckBadge" hidden>✓ 완전 삭제 확인</span>
+            </div>
+            <p class="recheck-summary" id="recheckSummary"></p>
+            <p class="recheck-detail" id="recheckDetail"></p>
+            <p class="recheck-note">&ldquo;완전 삭제 확인&rdquo;은 이 도구가 읽는 항목(EXIF·XMP·IPTC·COM·PNG 텍스트/tIME·WebP EXIF/XMP) 기준으로 남은 것이 0건이라는 뜻입니다. 파서가 다루지 않는 앱 고유 데이터는 검사하지 않습니다.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="downloadBtn" disabled>정리된 사진 저장</button>
+          <p class="field-hint" id="outputHint"></p>
+        </section>
+
+        <div class="local-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;flex:0 0 auto;margin-top:2px"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <p><strong>100% 브라우저 로컬 처리.</strong> 사진은 <code>FileReader</code>와 <code>Uint8Array</code>로 이 기기 안에서만 읽고, 결과 파일은 <code>Blob</code>으로 바로 내려받습니다. 외부 스크립트·CDN·분석 도구를 불러오지 않고, 쿠키나 <code>localStorage</code>에 아무것도 저장하지 않습니다. 사진은 페이지를 새로 고치면 사라집니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="howto" class="howto">
+    <div class="wrap">
+      <h2>사용법</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <h3>사진 선택</h3>
+          <p>JPEG·PNG·WebP 사진 한 장을 끌어다 놓거나 파일 선택을 누릅니다. 읽는 즉시 숨은 메타데이터를 보여 줍니다.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h3>내용 확인</h3>
+          <p>촬영 기기·촬영 일시·GPS 위도와 경도·기타 텍스트 정보를 확인합니다. 회전 정보가 있으면 방향 보정 저장을 선택할 수 있습니다.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h3>삭제 · 재검사 · 저장</h3>
+          <p><strong>메타데이터 완전 삭제</strong>를 누르면 결과를 다시 파싱해 남은 정보 0건을 확인한 뒤 정리된 사진을 저장합니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>이 도구에 사진을 올리면 서버로 전송되나요?</summary>
+        <p>아니요. 사진은 브라우저 안에서만 읽고 처리합니다. 파일을 받는 서버가 없고, 외부 스크립트·분석 도구·쿠키도 넣지 않았습니다. 페이지를 연 뒤에는 인터넷 연결을 끊어도 그대로 동작합니다.</p>
+      </details>
+      <details>
+        <summary>어떤 형식의 사진을 지원하고, 무엇을 지우나요?</summary>
+        <p>JPEG·PNG·WebP 이미지를 한 장씩 지원합니다. JPEG는 APP1 EXIF(촬영 기기·날짜·GPS 위치·노출 정보), APP1 XMP, APP13 IPTC, COM 주석을, PNG는 eXIf·tEXt·iTXt·zTXt·tIME 청크를, WebP는 EXIF·XMP 청크를 제거합니다. 화질을 위해 픽셀을 다시 압축하지 않고 메타데이터 청크만 바이너리에서 정확히 걷어냅니다.</p>
+      </details>
+      <details>
+        <summary>완전 삭제 확인은 무엇을 확인한 결과인가요?</summary>
+        <p>정리된 파일을 저장하기 전에 출력 바이트를 곧바로 다시 파싱합니다. 남은 EXIF 필드 수와 남은 EXIF·메타데이터 청크 수가 모두 0건일 때만 완전 삭제 확인 배지를 표시합니다. 이 확인은 이 도구가 읽는 항목(EXIF·XMP·IPTC·COM·PNG 텍스트/tIME·WebP EXIF/XMP) 기준이며, 파서가 다루지 않는 앱 고유 데이터는 검사하지 않습니다. 1건이라도 남으면 배지를 띄우지 않습니다.</p>
+      </details>
+      <details>
+        <summary>화질이 떨어지나요?</summary>
+        <p>기본 삭제는 메타데이터 청크만 떼어 내고 원본 이미지 데이터(픽셀)는 1바이트도 바꾸지 않으므로 화질 손실이 없습니다. 다만 회전 정보(Orientation)가 든 사진에서 방향 보정 후 저장을 직접 체크하면 캔버스로 다시 그려 저장하므로 이때만 재인코딩되어 약간의 화질 변화가 있을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>스크린샷에도 위치 정보가 있나요?</summary>
+        <p>스크린샷 이미지에는 원래 EXIF나 위치 정보가 거의 들어 있지 않습니다. 이 도구에서 삭제할 메타데이터를 찾지 못했습니다로 나오는 경우가 대부분이고, 이는 정상입니다. 카메라로 찍은 사진이나 메신저로 받은 원본 사진에는 GPS·촬영 정보가 들어 있을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>GPS 위치를 지우면 사진이 눕거나 뒤집혀 보이나요?</summary>
+        <p>EXIF의 방향(Orientation) 값이 1이 아니면 일부 뷰어에서 사진이 회전되거나 뒤집혀 보일 수 있습니다. 이때 회전 보정 후 저장을 체크하면 방향을 픽셀에 반영해 어느 뷰어에서나 똑바로 보이는 파일로 저장합니다. 체크하지 않으면 원본 화질 그대로 메타데이터만 지웁니다.</p>
+      </details>
+      <details>
+        <summary>여러 장을 한 번에 지울 수 있나요?</summary>
+        <p>첫 버전은 한 장씩 처리합니다. 여러 장 일괄 삭제와 ZIP 묶음 저장은 다음 업데이트에서 지원할 예정입니다. 지금은 사진 한 장씩 올려 정리해 주세요.</p>
+      </details>
+      <details>
+        <summary>회원가입이나 설치, 결제가 필요한가요?</summary>
+        <p>아니요. 무료이고 회원가입·설치·워터마크·횟수 제한이 없습니다. 처리한 사진은 어디에도 저장·전송되지 않으며 새로고침하면 사라집니다.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<section class="more-tools" aria-labelledby="moreToolsTitle">
+  <div class="wrap">
+    <h2 id="moreToolsTitle">디지털 꿀팁 연구소 다른 무료 도구</h2>
+    <p class="more-tools-lead">설치·회원가입 없이 브라우저에서 바로 쓰는 도구입니다. 입력한 내용은 서버로 보내지 않습니다.</p>
+    <ul class="tool-cards">
+      <li>
+        <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/pdf-tools/">
+          <span class="tool-mark" aria-hidden="true">PDF</span>
+          <span class="tool-name">PDF 도구</span>
+          <span class="tool-desc">합치기 · 분할·페이지 추출 · 이미지↔PDF</span>
+        </a>
+      </li>
+      <li>
+        <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/image-tools/">
+          <span class="tool-mark" aria-hidden="true">IMG</span>
+          <span class="tool-name">이미지 도구</span>
+          <span class="tool-desc">용량 줄이기 · 리사이즈 · WebP/JPG/PNG 변환</span>
+        </a>
+      </li>
+      <li>
+        <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/image-crop/">
+          <span class="tool-mark" aria-hidden="true">CROP</span>
+          <span class="tool-name">이미지 자르기</span>
+          <span class="tool-desc">자르기 · 회전 · 반전, 비율 프리셋</span>
+        </a>
+      </li>
+      <li>
+        <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/text-counter/">
+          <span class="tool-mark" aria-hidden="true">123</span>
+          <span class="tool-name">글자수 계산기</span>
+          <span class="tool-desc">글자수·바이트(UTF-8·EUC-KR·NEIS) 계산</span>
+        </a>
+      </li>
+      <li>
+        <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/qr-maker/">
+          <span class="tool-mark" aria-hidden="true">QR</span>
+          <span class="tool-name">QR 메이커</span>
+          <span class="tool-desc">Wi-Fi · URL · 텍스트 QR 생성, SVG/PNG 저장</span>
+        </a>
+      </li>
+      <li>
+        <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/password-gen/">
+          <span class="tool-mark" aria-hidden="true">#</span>
+          <span class="tool-name">비밀번호 생성기</span>
+          <span class="tool-desc">비밀번호·패스프레이즈·PIN 생성과 강도 검사</span>
+        </a>
+      </li>
+      <li>
+        <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/unit-calc/">
+          <span class="tool-mark" aria-hidden="true">%</span>
+          <span class="tool-name">퍼센트·날짜·급여 계산기</span>
+          <span class="tool-desc">할인·증감률 · D-day · 시급↔연봉 환산</span>
+        </a>
+      </li>
+      <li>
+        <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/unit-converter/">
+          <span class="tool-mark" aria-hidden="true">↔</span>
+          <span class="tool-name">단위 변환기</span>
+          <span class="tool-desc">길이 · 무게 · 넓이(평) · 온도 · 데이터 · 속도 변환</span>
+        </a>
+      </li>
+      <li>
+        <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/lotto-gen/">
+          <span class="tool-mark" aria-hidden="true">6/45</span>
+          <span class="tool-name">로또 번호 생성기</span>
+          <span class="tool-desc">포함수·제외수 설정, 보너스 번호, 1–10게임</span>
+        </a>
+      </li>
+      <li>
+        <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/utm-builder/">
+          <span class="tool-mark" aria-hidden="true">UTM</span>
+          <span class="tool-name">UTM 링크 빌더</span>
+          <span class="tool-desc">캠페인 UTM 링크 생성·분해, TXT/CSV 저장</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="trust-badge small"><span class="dot" aria-hidden="true"></span>100% 브라우저 로컬 처리 · 사진이 서버로 전송되지 않음</span>
+    <p class="footer-links">
+      <a href="#cleaner">EXIF 삭제</a> · <a href="#howto">사용법</a> · <a href="#faq">FAQ</a> · <a href="https://k5w97d6dgb-dot.github.io/">전체 도구 허브</a> · <a href="https://nam100205.tistory.com/">디지털 꿀팁 블로그</a>
+    </p>
+    <p class="footer-note">© <span id="year">2026</span> 디지털 꿀팁 연구소 (Digital Tips Lab) · 서버 없이 브라우저에서 직접 삭제합니다</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="alert" aria-live="assertive" hidden></div>
+
+<script src="calc.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
