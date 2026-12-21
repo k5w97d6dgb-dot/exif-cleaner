@@ -34,6 +34,7 @@
 2. 같은 바이트를 `recheckImage(bytes)` 가 처음부터 다시 파싱합니다.
 3. `metadataCount === 0 && exifFieldCount === 0` 일 때만 “완전 삭제 확인” 배지와 저장 버튼이 활성화됩니다. 1건이라도 남으면 저장을 막고 남은 항목을 표시합니다.
 4. 이 확인은 이 도구가 읽는 항목(EXIF·XMP·IPTC·COM·PNG 텍스트/tIME·WebP EXIF/XMP) 기준이며, 파서가 다루지 않는 앱 고유 데이터는 검사하지 않습니다.
+5. **포맷 필수 헤더는 유지**: JPEG APP0(JFIF)·DQT·DHT·SOF·SOS·엔트로피 데이터, PNG IHDR·IDAT·IEND, WebP RIFF·VP8/VP8L·VP8X 같은 포맷 필수 헤더와 이미지 데이터는 지우지 않습니다. “남은 메타데이터 0건”은 포맷 헤더까지 사라졌다는 뜻이 아닙니다.
 
 ## 파일
 

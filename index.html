@@ -68,7 +68,7 @@
       "name": "어떤 형식의 사진을 지원하고, 무엇을 지우나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "JPEG·PNG·WebP 이미지를 한 장씩 지원합니다. JPEG는 APP1 EXIF(촬영 기기·날짜·GPS 위치·노출 정보), APP1 XMP, APP13 IPTC, COM 주석을, PNG는 eXIf·tEXt·iTXt·zTXt·tIME 청크를, WebP는 EXIF·XMP 청크를 제거합니다. 화질을 위해 픽셀을 다시 압축하지 않고 메타데이터 청크만 바이너리에서 정확히 걷어냅니다."
+        "text": "JPEG·PNG·WebP 이미지를 한 장씩 지원합니다. JPEG는 APP1 EXIF(촬영 기기·날짜·GPS 위치·노출 정보), APP1 XMP, APP13 IPTC, COM 주석을, PNG는 eXIf·tEXt·iTXt·zTXt·tIME 청크를, WebP는 EXIF·XMP 청크를 제거합니다. 화질을 위해 픽셀을 다시 압축하지 않고 메타데이터 청크만 바이너리에서 정확히 걷어냅니다. JPEG APP0(JFIF)·양자화표·허프만표, PNG IHDR·IDAT·IEND 같은 포맷 필수 헤더와 이미지 데이터는 지우지 않고 그대로 유지합니다."
       }
     },
     {
@@ -244,7 +244,7 @@
             </div>
             <p class="recheck-summary" id="recheckSummary"></p>
             <p class="recheck-detail" id="recheckDetail"></p>
-            <p class="recheck-note">&ldquo;완전 삭제 확인&rdquo;은 이 도구가 읽는 항목(EXIF·XMP·IPTC·COM·PNG 텍스트/tIME·WebP EXIF/XMP) 기준으로 남은 것이 0건이라는 뜻입니다. 파서가 다루지 않는 앱 고유 데이터는 검사하지 않습니다.</p>
+            <p class="recheck-note">&ldquo;완전 삭제 확인&rdquo;은 이 도구가 읽는 항목(EXIF·XMP·IPTC·COM·PNG 텍스트/tIME·WebP EXIF/XMP) 기준으로 남은 것이 0건이라는 뜻입니다. 파서가 다루지 않는 앱 고유 데이터는 검사하지 않습니다. JPEG APP0(JFIF)·양자화표·허프만표, PNG IHDR·IDAT·IEND 같은 <strong>포맷 필수 헤더와 이미지 데이터는 지우지 않고 그대로 유지</strong>됩니다.</p>
           </div>
           <button type="button" class="btn btn-primary" id="downloadBtn" disabled>정리된 사진 저장</button>
           <p class="field-hint" id="outputHint"></p>
@@ -290,7 +290,7 @@
       </details>
       <details>
         <summary>어떤 형식의 사진을 지원하고, 무엇을 지우나요?</summary>
-        <p>JPEG·PNG·WebP 이미지를 한 장씩 지원합니다. JPEG는 APP1 EXIF(촬영 기기·날짜·GPS 위치·노출 정보), APP1 XMP, APP13 IPTC, COM 주석을, PNG는 eXIf·tEXt·iTXt·zTXt·tIME 청크를, WebP는 EXIF·XMP 청크를 제거합니다. 화질을 위해 픽셀을 다시 압축하지 않고 메타데이터 청크만 바이너리에서 정확히 걷어냅니다.</p>
+        <p>JPEG·PNG·WebP 이미지를 한 장씩 지원합니다. JPEG는 APP1 EXIF(촬영 기기·날짜·GPS 위치·노출 정보), APP1 XMP, APP13 IPTC, COM 주석을, PNG는 eXIf·tEXt·iTXt·zTXt·tIME 청크를, WebP는 EXIF·XMP 청크를 제거합니다. 화질을 위해 픽셀을 다시 압축하지 않고 메타데이터 청크만 바이너리에서 정확히 걷어냅니다. JPEG APP0(JFIF)·양자화표·허프만표, PNG IHDR·IDAT·IEND 같은 포맷 필수 헤더와 이미지 데이터는 지우지 않고 그대로 유지합니다.</p>
       </details>
       <details>
         <summary>완전 삭제 확인은 무엇을 확인한 결과인가요?</summary>

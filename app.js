@@ -465,7 +465,7 @@
         ? ('남은 메타데이터 청크 ' + re.metadataCount + '건 · 남은 EXIF 항목 ' + re.exifFieldCount + '개')
         : '재검사하지 못했습니다.';
       if (clean) {
-        el.recheckDetail.textContent = '출력 파일을 방금 다시 파싱했습니다. 이 툴이 읽는 항목 기준으로 남은 EXIF·메타데이터가 0건입니다 — 이 파일을 저장해도 안전합니다.' +
+        el.recheckDetail.textContent = '출력 파일을 방금 다시 파싱했습니다. 이 툴이 읽는 항목 기준으로 남은 EXIF·메타데이터가 0건입니다 — 이 파일을 저장해도 안전합니다. 포맷 필수 헤더(JFIF·IHDR 등)와 이미지 데이터는 그대로 유지됩니다.' +
           (res.canvas ? ' 회전 보정으로 재인코딩한 파일에도 EXIF는 새로 생기지 않습니다.' : '');
       } else {
         el.recheckDetail.textContent = '재검사에서 ' + (re.remaining && re.remaining.length ? re.remaining.join(', ') : '알 수 없는 항목') +
