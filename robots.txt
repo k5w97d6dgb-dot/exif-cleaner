@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://k5w97d6dgb-dot.github.io/exif-cleaner/sitemap.xml
