@@ -26,6 +26,9 @@ var ExifCore = (function () {
   /* WebP VP8X 플래그: EXIF 메타데이터 = bit 3 (0x08), XMP 메타데이터 = bit 2 (0x04) */
   var VP8X_EXIF = 0x08;
   var VP8X_XMP = 0x04;
+  /* 아이폰 기본 사진 형식 HEIC/HEIF 미지원 안내 */
+  var HEIC_MESSAGE = 'HEIC/HEIF 파일은 현재 지원하지 않습니다. 아이폰 설정 → 카메라 → 포맷 → 높은 호환성(JPEG)으로 변경해 JPEG로 저장한 뒤 다시 올려 주세요.';
+  var HEIF_BRANDS = { heic: 1, heix: 1, hevc: 1, hevx: 1, heim: 1, heis: 1, hevm: 1, hevs: 1, mif1: 1, msf1: 1 };
 
   var IFD0_TAGS = {
     0x010E: ['ImageDescription', '이미지 설명', 'other'],
@@ -531,6 +534,13 @@ var ExifCore = (function () {
   /* ── JPEG ──────────────────────────────────────────────────── */
   function isJpeg(b) { return b.length >= 4 && b[0] === 0xFF && b[1] === 0xD8; }
 
+  /* ISO BMFF ftyp 박스의 major brand로 HEIC/HEIF 계열 판별 */
+  function isHeic(b) {
+    if (!b || b.length < 12) return false;
+    if (ascii(b, 4, 8) !== 'ftyp') return false;
+    return !!HEIF_BRANDS[ascii(b, 8, 12).toLowerCase()];
+  }
+
   /* 마커 뒤 세그먼트를 걸어가는 공통 루틴. onSegment가 true를 반환하면 그 세그먼트는 버린다(제거). */
   function walkJpeg(b, onSegment) {
     var len = b.length;
@@ -883,6 +893,7 @@ var ExifCore = (function () {
     if (isJpeg(b)) res = parseJpeg(b);
     else if (isPng(b)) res = parsePng(b);
     else if (isWebp(b)) res = parseWebp(b);
+    else if (isHeic(b)) return { ok: false, format: 'heic', isHeic: true, error: HEIC_MESSAGE };
     else return { ok: false, format: null, error: '지원하지 않는 파일 형식입니다. JPEG, PNG, WebP 이미지만 지원합니다.' };
     res.ok = true;
     res.exifFieldCount = res.exif.fields.length;
@@ -910,6 +921,7 @@ var ExifCore = (function () {
     if (isJpeg(b)) r = cleanJpeg(b);
     else if (isPng(b)) r = cleanPng(b);
     else if (isWebp(b)) r = cleanWebp(b);
+    else if (isHeic(b)) return { ok: false, isHeic: true, error: HEIC_MESSAGE };
     else return { ok: false, error: '지원하지 않는 파일 형식입니다. JPEG, PNG, WebP 이미지만 지원합니다.' };
     r.originalSize = b.length;
     r.size = r.bytes.length;
@@ -937,6 +949,8 @@ var ExifCore = (function () {
   return {
     parseImage: parseImage,
     removeMetadata: removeMetadata,
+    isHeic: isHeic,
+    HEIC_MESSAGE: HEIC_MESSAGE,
     recheckImage: recheckImage,
     parseTiff: parseTiff,
     orientationLabel: orientationLabel,

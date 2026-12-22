@@ -13,6 +13,8 @@
   };
   var el = {};
   var toastTimer = null;
+  var HEIC_MSG = 'HEIC/HEIF 파일은 현재 지원하지 않습니다. 아이폰 설정 → 카메라 → 포맷 → 높은 호환성(JPEG)으로 변경해 JPEG로 저장한 뒤 다시 올려 주세요.';
+  var HEIC_TOAST = 'HEIC/HEIF 파일은 현재 지원하지 않습니다. 아이폰 설정 → 카메라 → 포맷 → 높은 호환성(JPEG)으로 변경해 주세요.';
 
   function make(tag, cls, text) {
     var n = document.createElement(tag);
@@ -35,6 +37,25 @@
     if (!el.statusMsg) return;
     el.statusMsg.textContent = msg;
     el.statusMsg.classList.toggle('warn-hint', !!isErr);
+  }
+
+  /* 아이폰 HEIC/HEIF 파일은 확장자·MIME으로 먼저 판별해 미지원 안내를 보여 준다 */
+  function isHeicFile(file) {
+    var name = String((file && file.name) || '').toLowerCase();
+    var type = String((file && file.type) || '').toLowerCase();
+    if (/\.(heic|heif)$/.test(name)) return true;
+    return type === 'image/heic' || type === 'image/heif' ||
+      type === 'image/heic-sequence' || type === 'image/heif-sequence';
+  }
+
+  function showHeicUnsupported() {
+    state.bytes = null; state.parsed = null;
+    el.fileSummary.hidden = true; el.parseSection.hidden = true;
+    el.orientationNotice.hidden = true;
+    el.cleanBtn.disabled = true;
+    el.resetBtn.hidden = false;
+    setStatus(HEIC_MSG, true);
+    showToast(HEIC_TOAST, true);
   }
 
   function readFileBytes(file) {
@@ -258,11 +279,19 @@
     state.file = file; state.bytes = null; state.parsed = null;
     el.fileSummary.hidden = true; el.parseSection.hidden = true;
     el.cleanBtn.disabled = true;
+    if (isHeicFile(file)) {
+      showHeicUnsupported();
+      return;
+    }
     setStatus('사진을 읽는 중입니다…', false);
 
     readFileBytes(file).then(function (bytes) {
       var parsed = C.parseImage(bytes);
       if (!parsed.ok) {
+        if (parsed.isHeic || (C.isHeic && C.isHeic(bytes))) {
+          showHeicUnsupported();
+          return;
+        }
         setStatus(parsed.error || '사진을 읽을 수 없습니다.', true);
         el.resetBtn.hidden = false;
         showToast('지원하지 않는 파일 형식입니다. JPEG, PNG, WebP 이미지를 선택하세요.', true);

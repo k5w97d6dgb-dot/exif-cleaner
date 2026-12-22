@@ -9,6 +9,7 @@
 ## 기능
 
 - **JPEG · PNG · WebP** 이미지를 한 장씩 지원 (ZIP 묶기·일괄 처리는 다음 업데이트 예정)
+- **아이폰 HEIC/HEIF 미지원 안내**: `.heic`·`.heif` 파일을 선택하면 일반 오류 대신 미지원 안내를 띄웁니다. 아이폰 설정 → 카메라 → 포맷 → 높은 호환성(JPEG)으로 변경해 JPEG로 저장한 뒤 다시 올려 주세요.
 - **확인(파싱)**: 촬영 기기(제조사·모델·렌즈)·촬영 일시·소프트웨어·방향(Orientation)·노출 시간·조리개·ISO·초점 거리·플래시, GPS 위도/경도(십진수 + 도분초)·고도·GPS 시각·측지계, XMP·IPTC·JPEG 주석·PNG 텍스트 청크·PNG tIME
 - **무손실 바이너리 제거**: 픽셀을 다시 인코딩하지 않고 메타데이터 청크만 정확히 제거해 원본 화질 유지
 - **저장 전 자동 재검사**: 생성된 출력 바이트(`Uint8Array`)를 즉시 다시 파싱해 남은 EXIF 필드 수·남은 메타데이터 청크 수를 표시하고, 둘 다 **0건일 때만 “완전 삭제 확인”** 배지를 띄웁니다.
@@ -57,13 +58,13 @@
 
 ```bash
 cd projects/exif-cleaner
-node --test tests/*.test.mjs      # Node 22 기준 (10개 테스트)
+node --test tests/*.test.mjs      # Node 22 기준 (11개 테스트)
 python3 tests/verify_pil.py       # Pillow 실제 이미지 교차 검증 (선택)
 ```
 
 - 픽스처는 Pillow로 만든 32×24 실물 JPEG·PNG·WebP를 base64로 내장하고, 그 위에 EXIF(TIFF IFD0·ExifIFD·GPS IFD)·XMP·IPTC·COM·PNG eXIf/tEXt/iTXt/zTXt/tIME·WebP EXIF/XMP 청크를 테스트에서 붙입니다.
 - 제거 결과가 메타데이터 없는 원본 바이트와 **완전히 같은지**로 픽셀이 1바이트도 바뀌지 않았음을 확인하고, WebP는 RIFF 크기와 VP8X 플래그 비트(ICC·Alpha 비트는 유지)까지 대조합니다.
-- 재검사 0건, 남은 항목이 있을 때 `clean=false`, 방향 라벨·GPS 좌표 변환, 손상/비지원 파일 오류 처리도 확인합니다.
+- 재검사 0건, 남은 항목이 있을 때 `clean=false`, 방향 라벨·GPS 좌표 변환, 손상/비지원 파일 오류 처리, HEIC/HEIF 미지원 안내 문구도 확인합니다.
 
 ## 개인정보
 

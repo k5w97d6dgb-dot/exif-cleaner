@@ -73,6 +73,14 @@
     },
     {
       "@type": "Question",
+      "name": "아이폰 HEIC 사진을 올렸는데 지원하지 않는다고 나와요.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 도구는 JPEG·PNG·WebP만 지원하며 아이폰의 HEIC/HEIF 사진은 현재 지원하지 않습니다. 아이폰 설정 → 카메라 → 포맷 → 높은 호환성(JPEG)으로 변경해 JPEG로 저장한 뒤 다시 올려 주세요. 한 번 바꾸면 새로 찍는 사진이 JPEG로 저장됩니다."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "완전 삭제 확인은 무엇을 확인한 결과인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -171,12 +179,13 @@
         </div>
 
         <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="사진 파일 선택 또는 끌어다 놓기">
-          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="visually-hidden">
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp,.heic,.heif" class="visually-hidden">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
           <p class="drop-title">사진을 여기로 끌어다 놓거나 <span class="drop-link">파일 선택</span></p>
           <p class="drop-sub">JPEG · PNG · WebP · 한 장씩 · 파일은 어디에도 전송되지 않습니다</p>
         </div>
         <p class="field-hint" id="statusMsg" role="status" aria-live="polite">아직 선택한 사진이 없습니다.</p>
+        <p class="field-hint" id="heicNotice"><strong>아이폰 HEIC/HEIF 사진은 현재 지원하지 않습니다.</strong> 아이폰 설정 → 카메라 → 포맷 → 높은 호환성(JPEG)으로 변경해 JPEG로 저장한 뒤 다시 올려 주세요.</p>
 
         <div class="notice-box" role="note">
           <b>스크린샷 이미지에는 원래 EXIF나 위치 정보가 거의 들어 있지 않습니다.</b> 스크린샷에서 &ldquo;삭제할 메타데이터를 찾지 못했습니다&rdquo;가 나오는 것은 정상입니다. 카메라로 찍은 사진이나 메신저로 받은 원본 사진에는 GPS와 촬영 정보가 들어 있을 수 있습니다.
@@ -291,6 +300,10 @@
       <details>
         <summary>어떤 형식의 사진을 지원하고, 무엇을 지우나요?</summary>
         <p>JPEG·PNG·WebP 이미지를 한 장씩 지원합니다. JPEG는 APP1 EXIF(촬영 기기·날짜·GPS 위치·노출 정보), APP1 XMP, APP13 IPTC, COM 주석을, PNG는 eXIf·tEXt·iTXt·zTXt·tIME 청크를, WebP는 EXIF·XMP 청크를 제거합니다. 화질을 위해 픽셀을 다시 압축하지 않고 메타데이터 청크만 바이너리에서 정확히 걷어냅니다. JPEG APP0(JFIF)·양자화표·허프만표, PNG IHDR·IDAT·IEND 같은 포맷 필수 헤더와 이미지 데이터는 지우지 않고 그대로 유지합니다.</p>
+      </details>
+      <details>
+        <summary>아이폰 HEIC 사진을 올렸는데 지원하지 않는다고 나와요.</summary>
+        <p>이 도구는 JPEG·PNG·WebP만 지원하며 아이폰의 HEIC/HEIF 사진은 현재 지원하지 않습니다. 아이폰 설정 → 카메라 → 포맷 → 높은 호환성(JPEG)으로 변경해 JPEG로 저장한 뒤 다시 올려 주세요. 한 번 바꾸면 새로 찍는 사진이 JPEG로 저장됩니다.</p>
       </details>
       <details>
         <summary>완전 삭제 확인은 무엇을 확인한 결과인가요?</summary>
